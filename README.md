@@ -1,4 +1,6 @@
-# IronGate
+<p align="center">
+  <img src="assets/irongate-banner.svg" alt="IronGate - Web and API Penetration Test" width="100%">
+</p>
 
 Professional, sanitized deliverable package for an authorized Web and API penetration test of a B2B e-commerce platform.
 
