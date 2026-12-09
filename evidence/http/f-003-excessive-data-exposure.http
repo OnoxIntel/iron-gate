@@ -1,0 +1,29 @@
+### F-003 - Excessive Data Exposure in API Responses (SANITIZED)
+
+GET /api/users/me HTTP/1.1
+Host: staging-api.shop.example
+Authorization: Bearer <REDACTED_CUSTOMER_JWT>
+Accept: application/json
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": 2001,
+  "email": "customer.a@example.test",
+  "name": "Test User A",
+  "role": "customer",
+  "isAdmin": false,
+  "isSupport": false,
+  "accountStatus": "active",
+  "internalNotes": null,
+  "authProvider": "local",
+  "passwordHashAlgo": "bcrypt",
+  "lastLoginIp": "10.0.0.25",
+  "failedLoginCount": 1,
+  "createdAt": "2025-11-10T08:30:00Z",
+  "updatedAt": "2026-04-05T10:11:02Z"
+}
+
+### Fields not required by client UI (should be removed/restricted)
+# role/isAdmin/isSupport, internalNotes, authProvider, passwordHashAlgo, lastLoginIp, failedLoginCount

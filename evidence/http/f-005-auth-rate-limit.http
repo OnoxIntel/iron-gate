@@ -1,0 +1,21 @@
+### F-005 - Missing Rate Limiting on Authentication Endpoint (SANITIZED)
+### Controlled low-volume test (20 failed attempts, then 1 valid)
+
+POST /api/auth/login HTTP/1.1
+Host: staging-api.shop.example
+Content-Type: application/json
+
+{"email":"customer.a@example.test","password":"WrongPassword123!"}
+
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+# (No Retry-After / X-RateLimit-* headers observed)
+
+### Observed sequence
+# attempt 1  -> 401 (210 ms)
+# attempt 5  -> 401 (205 ms)
+# attempt 10 -> 401 (198 ms)
+# attempt 20 -> 401 (215 ms)
+# attempt 21 (valid password) -> 200 OK (220 ms), no lockout/cooldown
+
+### Expected: 429 or progressive delay/temporary lockout after threshold.
