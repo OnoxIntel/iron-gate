@@ -9,6 +9,7 @@ Professional, sanitized deliverable package for an authorized Web and API penetr
 ![Status](https://img.shields.io/badge/Status-Completed-2ea44f)
 ![Findings](https://img.shields.io/badge/Findings-2%20High%20%7C%202%20Medium%20%7C%201%20Low-f39c12)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+[![CI](https://github.com/OnoxIntel/iron-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/OnoxIntel/iron-gate/actions/workflows/ci.yml)
 
 [Executive summary](reports/executive-summary.md) | [Technical report](reports/technical-report.md) | [Findings](reports/findings/) | [Retest checklist](checklists/retest-checklist.md) | [Methodology](docs/methodology.md)
 
